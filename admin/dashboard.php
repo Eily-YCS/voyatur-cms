@@ -1,0 +1,49 @@
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../includes/auth.php';
+require_login();
+?>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | Voyatur CMS</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="dashboard-body">
+<aside class="sidebar">
+    <div class="sidebar-brand">VOYATUR <small>CMS</small></div>
+    <nav>
+        <a class="active" href="dashboard.php">Dashboard</a>
+        <span class="disabled">Editar site — próxima etapa</span>
+        <span class="disabled">Blog — próxima etapa</span>
+        <span class="disabled">Destinos — próxima etapa</span>
+        <span class="disabled">Serviços — próxima etapa</span>
+    </nav>
+    <a class="logout" href="logout.php">Sair</a>
+</aside>
+<main class="dashboard-main">
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Painel administrativo</p>
+            <h1>Olá, <?= htmlspecialchars((string) $_SESSION['user_name']) ?>!</h1>
+        </div>
+        <div class="avatar"><?= htmlspecialchars(mb_strtoupper(mb_substr((string) $_SESSION['user_name'], 0, 1))) ?></div>
+    </header>
+
+    <section class="welcome-card">
+        <h2>A Sprint 1 está funcionando 🎉</h2>
+        <p>O banco, o login seguro, as sessões e o dashboard já estão ativos.</p>
+    </section>
+
+    <section class="stat-grid">
+        <article><strong>1</strong><span>Administrador</span></article>
+        <article><strong>0</strong><span>Artigos</span></article>
+        <article><strong>0</strong><span>Destinos</span></article>
+    </section>
+</main>
+</body>
+</html>

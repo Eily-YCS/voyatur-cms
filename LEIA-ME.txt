@@ -1,0 +1,28 @@
+VOYATUR CMS — SPRINT 1
+
+1. Copie a pasta inteira para:
+   C:\xampp\htdocs\voyatur-cms
+
+2. Inicie Apache e MySQL no XAMPP.
+
+3. Abra:
+   http://localhost/phpmyadmin
+
+4. Clique em "Importar" e escolha:
+   database/install.sql
+
+5. Depois abra:
+   http://localhost/voyatur-cms/instalar.php
+
+6. Crie o primeiro administrador.
+
+7. Entre em:
+   http://localhost/voyatur-cms/admin/login.php
+
+Banco local usado:
+- host: 127.0.0.1
+- banco: voyatur_cms
+- usuário: root
+- senha: vazia (padrão do XAMPP)
+
+IMPORTANTE: esta Sprint 1 contém autenticação, sessão, CSRF, instalador do administrador e dashboard.
