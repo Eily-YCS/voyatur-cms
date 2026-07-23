@@ -18,3 +18,22 @@ CREATE TABLE IF NOT EXISTS settings (
     setting_value TEXT NULL,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS destinations (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(180) NOT NULL,
+    slug VARCHAR(190) NOT NULL UNIQUE,
+    category VARCHAR(100) DEFAULT '',
+    short_description TEXT NOT NULL,
+    description LONGTEXT NULL,
+    price VARCHAR(100) DEFAULT '',
+    image VARCHAR(255) NOT NULL,
+    button_text VARCHAR(100) DEFAULT 'Solicitar orçamento',
+    button_link VARCHAR(255) DEFAULT '',
+    is_featured TINYINT(1) NOT NULL DEFAULT 1,
+    is_published TINYINT(1) NOT NULL DEFAULT 1,
+    sort_order INT UNSIGNED NOT NULL DEFAULT 0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_destinations_public (is_published, is_featured, sort_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

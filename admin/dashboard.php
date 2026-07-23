@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth.php';
 require_login();
+require_once __DIR__ . '/../includes/destinations.php';
+$destinationCount = destination_count();
 ?>
 <!doctype html>
 <html lang="pt-BR">
@@ -20,7 +22,7 @@ require_login();
         <a class="active" href="dashboard.php">Dashboard</a>
         <a href="settings.php">Editar site</a>
         <span class="disabled">Blog — próxima etapa</span>
-        <span class="disabled">Destinos — próxima etapa</span>
+        <a href="destinations.php">Destinos</a>
         <span class="disabled">Serviços — próxima etapa</span>
     </nav>
     <a class="logout" href="logout.php">Sair</a>
@@ -35,14 +37,14 @@ require_login();
     </header>
 
     <section class="welcome-card">
-        <h2>O painel está pronto para crescer 🎉</h2>
-        <p>A autenticação está ativa e o módulo Editar site já pode salvar informações no banco.</p>
+        <h2>O conteúdo do site está ganhando vida 🎉</h2>
+        <p>Agora você também pode cadastrar, editar, organizar, publicar e excluir destinos pelo painel.</p>
     </section>
 
     <section class="stat-grid">
         <article><strong>1</strong><span>Administrador</span></article>
         <article><strong>0</strong><span>Artigos</span></article>
-        <article><strong>0</strong><span>Destinos</span></article>
+        <article><strong><?= $destinationCount ?></strong><span>Destinos</span></article>
     </section>
 </main>
 </body>

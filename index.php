@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/includes/settings.php';
+require_once __DIR__ . '/includes/destinations.php';
 
 function e(string $value): string
 {
@@ -21,6 +22,7 @@ $contactEmail = setting('contact_email', 'atendimentovoyatur@gmail.com');
 $contactPhone = setting('contact_phone', '(34) 9265-4284');
 $address = setting('address', 'Av. Santos Dumont, 2924 — Uberaba, Minas Gerais');
 $viajeComElasUrl = setting('viaje_com_elas_url', 'https://viajecomelas.com.br/');
+$destinations = featured_destinations();
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -621,6 +623,12 @@ footer{
     .whatsapp-float:hover{transform:translateY(-4px);background:var(--rose2)}
     .whatsapp-float svg{width:30px;height:30px;fill:currentColor}
 
+
+    .destination-price{display:block;margin-top:12px;color:white;font-size:14px}
+    .destination-link{display:inline-block;margin-top:14px;color:var(--rose2);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:600}
+    .destination-link:hover{text-decoration:underline}
+    .empty-destination-card{background:#2b2524;display:flex;align-items:flex-end}
+
     @keyframes fadeUp{
       from{opacity:0;transform:translateY(28px)}
       to{opacity:1;transform:translateY(0)}
@@ -1116,76 +1124,31 @@ hr{
    <div class="carousel-wrap">
   <div class="carousel" id="carousel">
 
-    <article class="card">
-      <img src="img/paris.jpg" alt="Paris">
+    <?php if ($destinations): ?>
+      <?php foreach ($destinations as $destination): ?>
+        <article class="card">
+          <img src="<?= e((string) $destination['image']) ?>" alt="<?= e((string) $destination['title']) ?>">
 
-      <div class="card-info">
-        <span>Internacional</span>
-        <h3>Paris</h3>
-        <p>Clássica, romântica e cheia de experiências inesquecíveis.</p>
-      </div>
-    </article>
-
-    <article class="card">
-      <img src="img/bariloche.jpg" alt="Bariloche">
-
-      <div class="card-info">
-        <span>Neve e paisagens</span>
-        <h3>Bariloche</h3>
-        <p>Perfeito para viver dias charmosos entre montanhas e lagos.</p>
-      </div>
-    </article>
-
-    <article class="card">
-      <img src="img/nordeste.jpg" alt="Nordeste">
-
-      <div class="card-info">
-        <span>Brasil</span>
-        <h3>Nordeste</h3>
-        <p>Sol, mar, descanso e cenários que parecem cartão-postal.</p>
-      </div>
-    </article>
-
-    <article class="card">
-      <img src="img/bonito.jpg" alt="Bonito">
-
-      <div class="card-info">
-        <span>Ecoturismo</span>
-        <h3>Bonito</h3>
-        <p>Natureza preservada, águas cristalinas e experiências únicas.</p>
-      </div>
-    </article>
-
-    <article class="card">
-      <img src="img/londres.jpg" alt="Europa">
-
-      <div class="card-info">
-        <span>Roteiros especiais</span>
-        <h3>Europa</h3>
-        <p>Cidades históricas, gastronomia e viagens sob medida.</p>
-      </div>
-    </article>
-
-    <article class="card">
-  <img src="img/gramado.png" alt="Gramado">
-
-  <div class="card-info">
-    <span>Serra Gaúcha</span>
-    <h3>Gramado</h3>
-    <p>Clima aconchegante, gastronomia e experiências perfeitas para famílias e casais.</p>
-  </div>
-</article>
-
-<article class="card">
-  <img src="img/maldivas.jpg" alt="Maldivas">
-
-  <div class="card-info">
-    <span>Viagem Luxuosa</span>
-    <h3>Maldivas</h3>
-    <p>Águas cristalinas, resorts exclusivos e cenários que parecem irreais.</p>
-  </div>
-</article>
-
+          <div class="card-info">
+            <?php if (!empty($destination['category'])): ?><span><?= e((string) $destination['category']) ?></span><?php endif; ?>
+            <h3><?= e((string) $destination['title']) ?></h3>
+            <p><?= e((string) $destination['short_description']) ?></p>
+            <?php if (!empty($destination['price'])): ?><strong class="destination-price"><?= e((string) $destination['price']) ?></strong><?php endif; ?>
+            <?php if (!empty($destination['button_link'])): ?>
+              <a class="destination-link" href="<?= e((string) $destination['button_link']) ?>" target="_blank" rel="noopener"><?= e((string) ($destination['button_text'] ?: 'Solicitar orçamento')) ?></a>
+            <?php endif; ?>
+          </div>
+        </article>
+      <?php endforeach; ?>
+    <?php else: ?>
+      <article class="card empty-destination-card">
+        <div class="card-info">
+          <span>Em breve</span>
+          <h3>Novos destinos</h3>
+          <p>Estamos preparando novas experiências para você.</p>
+        </div>
+      </article>
+    <?php endif; ?>
 
   </div>
 </div>

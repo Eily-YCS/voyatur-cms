@@ -78,7 +78,7 @@ function field_value(array $settings, string $key): string
         <a href="dashboard.php">Dashboard</a>
         <a class="active" href="settings.php">Editar site</a>
         <span class="disabled">Blog — próxima etapa</span>
-        <span class="disabled">Destinos — próxima etapa</span>
+        <a href="destinations.php">Destinos</a>
         <span class="disabled">Serviços — próxima etapa</span>
     </nav>
     <a class="logout" href="logout.php">Sair</a>
