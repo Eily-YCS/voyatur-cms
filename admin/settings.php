@@ -76,10 +76,12 @@ function field_value(array $settings, string $key): string
     <div class="sidebar-brand">VOYATUR <small>CMS</small></div>
     <nav>
         <a href="dashboard.php">Dashboard</a>
-        <a class="active" href="settings.php">Editar site</a>
-        <span class="disabled">Blog — próxima etapa</span>
+        <a class="active" href="settings.php">Banner e contatos</a>
+        <a href="site-content.php">Conteúdo do site</a>
+        <a href="menu-items.php">Menu</a>
         <a href="destinations.php">Destinos</a>
-        <span class="disabled">Serviços — próxima etapa</span>
+        <a href="services.php">Serviços</a>
+        <span class="disabled">Blog — próxima etapa</span>
     </nav>
     <a class="logout" href="logout.php">Sair</a>
 </aside>

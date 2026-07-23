@@ -5,7 +5,11 @@ declare(strict_types=1);
 require_once __DIR__ . '/../includes/auth.php';
 require_login();
 require_once __DIR__ . '/../includes/destinations.php';
+require_once __DIR__ . '/../includes/services.php';
+require_once __DIR__ . '/../includes/menu.php';
 $destinationCount = destination_count();
+$serviceCount = service_count();
+$menuCount = count(all_menu_items());
 ?>
 <!doctype html>
 <html lang="pt-BR">
@@ -20,10 +24,12 @@ $destinationCount = destination_count();
     <div class="sidebar-brand">VOYATUR <small>CMS</small></div>
     <nav>
         <a class="active" href="dashboard.php">Dashboard</a>
-        <a href="settings.php">Editar site</a>
-        <span class="disabled">Blog — próxima etapa</span>
+        <a href="settings.php">Banner e contatos</a>
+        <a href="site-content.php">Conteúdo do site</a>
+        <a href="menu-items.php">Menu</a>
         <a href="destinations.php">Destinos</a>
-        <span class="disabled">Serviços — próxima etapa</span>
+        <a href="services.php">Serviços</a>
+        <span class="disabled">Blog — próxima etapa</span>
     </nav>
     <a class="logout" href="logout.php">Sair</a>
 </aside>
@@ -37,14 +43,14 @@ $destinationCount = destination_count();
     </header>
 
     <section class="welcome-card">
-        <h2>O conteúdo do site está ganhando vida 🎉</h2>
-        <p>Agora você também pode cadastrar, editar, organizar, publicar e excluir destinos pelo painel.</p>
+        <h2>O site da Voyatur está cada vez mais administrável 🎉</h2>
+        <p>Edite os textos institucionais, organize o menu, gerencie serviços e mantenha os destinos atualizados.</p>
     </section>
 
     <section class="stat-grid">
-        <article><strong>1</strong><span>Administrador</span></article>
-        <article><strong>0</strong><span>Artigos</span></article>
         <article><strong><?= $destinationCount ?></strong><span>Destinos</span></article>
+        <article><strong><?= $serviceCount ?></strong><span>Serviços</span></article>
+        <article><strong><?= $menuCount ?></strong><span>Itens de menu</span></article>
     </section>
 </main>
 </body>

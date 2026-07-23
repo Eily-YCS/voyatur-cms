@@ -101,10 +101,12 @@ function form_value(array $data, string $key): string
     <div class="sidebar-brand">VOYATUR <small>CMS</small></div>
     <nav>
         <a href="dashboard.php">Dashboard</a>
-        <a href="settings.php">Editar site</a>
+        <a href="settings.php">Banner e contatos</a>
+        <a href="site-content.php">Conteúdo do site</a>
+        <a href="menu-items.php">Menu</a>
         <a class="active" href="destinations.php">Destinos</a>
+        <a href="services.php">Serviços</a>
         <span class="disabled">Blog — próxima etapa</span>
-        <span class="disabled">Serviços — próxima etapa</span>
     </nav>
     <a class="logout" href="logout.php">Sair</a>
 </aside>

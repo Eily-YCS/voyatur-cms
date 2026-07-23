@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/includes/settings.php';
 require_once __DIR__ . '/includes/destinations.php';
+require_once __DIR__ . '/includes/services.php';
+require_once __DIR__ . '/includes/menu.php';
 
 function e(string $value): string
 {
@@ -23,6 +25,13 @@ $contactPhone = setting('contact_phone', '(34) 9265-4284');
 $address = setting('address', 'Av. Santos Dumont, 2924 — Uberaba, Minas Gerais');
 $viajeComElasUrl = setting('viaje_com_elas_url', 'https://viajecomelas.com.br/');
 $destinations = featured_destinations();
+$services = all_services(true);
+$menuItems = all_menu_items(true);
+$aboutEyebrow = setting('about_eyebrow', 'Sobre a Voyatur');
+$aboutTitle = setting('about_title', 'Cuidamos da sua viagem do início ao fim.');
+$aboutText1 = setting('about_text_1', 'A Voyatur Turismo é uma agência feita para quem busca segurança, praticidade e uma experiência mais leve na hora de viajar.');
+$aboutText2 = setting('about_text_2', 'Nosso trabalho é entender o seu perfil, indicar as melhores opções e organizar cada detalhe para que você aproveite o destino sem preocupações.');
+$aboutItems = [setting('about_item_1'), setting('about_item_2'), setting('about_item_3')];
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -1065,13 +1074,10 @@ hr{
     </a>
 
     <nav class="nav">
-      <a href="#sobre">Sobre</a>
-      <a href="#destinos">Destinos</a>
-      <a href="#servicos">Serviços</a>
-      <a href="<?= e($viajeComElasUrl) ?>" target="_blank" rel="noopener">Grupos de Viagens</a>
-      <a href="#instagram">Social</a>
-      <a href="blog.html">Blog</a>
-      <a href="#contato">Contato</a>
+      <?php foreach ($menuItems as $menuItem): ?>
+        <?php $menuUrl = (string) $menuItem['url']; if ($menuUrl === '{viaje_com_elas}') { $menuUrl = $viajeComElasUrl; } ?>
+        <a href="<?= e($menuUrl) ?>" target="<?= e((string) $menuItem['target']) ?>" <?= $menuItem['target'] === '_blank' ? 'rel="noopener"' : '' ?>><?= e((string) $menuItem['label']) ?></a>
+      <?php endforeach; ?>
     </nav>
 
     <a class="btn-header" href="<?= e($whatsappUrl) ?>" target="_blank" rel="noopener">Fale conosco</a>
@@ -1101,24 +1107,22 @@ hr{
   <section class="about" id="sobre">
     <div class="about-img"></div>
     <div class="about-text">
-      <p class="eyebrow">Sobre a Voyatur</p>
-      <h2>Cuidamos da sua viagem do início ao fim.</h2>
-      <p>A Voyatur Turismo é uma agência feita para quem busca segurança, praticidade e uma experiência mais leve na hora de viajar.</p>
-      <p>Nosso trabalho é entender o seu perfil, indicar as melhores opções e organizar cada detalhe para que você aproveite o destino sem preocupações.</p>
+      <p class="eyebrow"><?= e($aboutEyebrow) ?></p>
+      <h2><?= e($aboutTitle) ?></h2>
+      <p><?= e($aboutText1) ?></p>
+      <p><?= e($aboutText2) ?></p>
 
       <div class="about-list">
-        <div>Atendimento humano, próximo e personalizado.</div>
-        <div>Pacotes completos para viagens nacionais e internacionais.</div>
-        <div>Suporte antes, durante e depois da viagem.</div>
+        <?php foreach ($aboutItems as $aboutItem): ?><?php if ($aboutItem !== ''): ?><div><?= e($aboutItem) ?></div><?php endif; ?><?php endforeach; ?>
       </div>
     </div>
   </section>
 
   <section class="destinos" id="destinos">
     <div class="section-head">
-      <p class="eyebrow">Inspire-se</p>
-      <h2>Destinos que combinam com o seu momento.</h2>
-      <p>Praia, neve, natureza, cultura, descanso ou aventura. A Voyatur te ajuda a escolher o roteiro ideal.</p>
+      <p class="eyebrow"><?= e(setting('destinations_eyebrow', 'Inspire-se')) ?></p>
+      <h2><?= e(setting('destinations_title', 'Destinos que combinam com o seu momento.')) ?></h2>
+      <p><?= e(setting('destinations_text', 'Praia, neve, natureza, cultura, descanso ou aventura. A Voyatur te ajuda a escolher o roteiro ideal.')) ?></p>
     </div>
 
    <div class="carousel-wrap">
@@ -1161,146 +1165,32 @@ hr{
 
   <section id="servicos">
     <div class="section-head">
-      <p class="eyebrow">O que fazemos</p>
-      <h2>Tudo que sua viagem precisa em um só lugar.</h2>
-      <p>Da escolha do destino ao embarque, reunimos as principais soluções para deixar sua experiência mais simples e segura.</p>
+      <p class="eyebrow"><?= e(setting('services_eyebrow', 'O que fazemos')) ?></p>
+      <h2><?= e(setting('services_title', 'Tudo que sua viagem precisa em um só lugar.')) ?></h2>
+      <p><?= e(setting('services_text', 'Da escolha do destino ao embarque, reunimos as principais soluções para deixar sua experiência mais simples e segura.')) ?></p>
     </div>
-<div class="services-grid">
-
-  <div class="service">
-    <div class="icon">
-      <i data-lucide="plane"></i>
+    <div class="services-grid">
+      <?php foreach ($services as $service): ?>
+        <?php $serviceTag = !empty($service['link']) ? 'a' : 'div'; ?>
+        <<?= $serviceTag ?> class="service" <?php if (!empty($service['link'])): ?>href="<?= e((string) $service['link']) ?>"<?php endif; ?>>
+          <div class="icon"><i data-lucide="<?= e((string) $service['icon']) ?>"></i></div>
+          <h3><?= e((string) $service['title']) ?></h3><span></span><p><?= e((string) $service['description']) ?></p>
+        </<?= $serviceTag ?>>
+      <?php endforeach; ?>
     </div>
-
-    <h3>Passagens aéreas</h3>
-
-    <span></span>
-
-    <p>
-      Busca das melhores opções de voos,
-      horários e conexões para o seu roteiro.
-    </p>
-  </div>
-
-  <div class="service">
-    <div class="icon">
-      <i data-lucide="hotel"></i>
-    </div>
-
-    <h3>Hospedagens</h3>
-
-    <span></span>
-
-    <p>
-      Hotéis, resorts e pousadas selecionados
-      de acordo com o perfil da viagem.
-    </p>
-  </div>
-
-  <div class="service">
-    <div class="icon">
-      <i data-lucide="luggage"></i>
-    </div>
-
-    <h3>Pacotes completos</h3>
-
-    <span></span>
-
-    <p>
-      Viagens com aéreo, hospedagem,
-      transfer, passeios e assistência.
-    </p>
-  </div>
-
-  <div class="service">
-    <div class="icon">
-      <i data-lucide="shield-check"></i>
-    </div>
-
-    <h3>Seguro viagem</h3>
-
-    <span></span>
-
-    <p>
-      Mais tranquilidade para viajar com
-      proteção e suporte quando precisar.
-    </p>
-  </div>
-
-  <div class="service">
-    <div class="icon">
-      <i data-lucide="car-taxi-front"></i>
-    </div>
-
-    <h3>Transfers</h3>
-
-    <span></span>
-
-    <p>
-      Deslocamentos organizados para facilitar
-      sua chegada e saída do destino.
-    </p>
-  </div>
-
-  <div class="service">
-    <div class="icon">
-      <i data-lucide="globe"></i>
-    </div>
-
-    <h3>Viagens internacionais</h3>
-
-    <span></span>
-
-    <p>
-      Roteiros para Europa, América do Sul,
-      Caribe, Estados Unidos e muito mais.
-    </p>
-  </div>
-
-  <div class="service">
-    <div class="icon">
-      <i data-lucide="ticket"></i>
-    </div>
-
-    <h3>Passeios e ingressos</h3>
-
-    <span></span>
-
-    <p>
-      Experiências selecionadas para você
-      aproveitar melhor cada destino.
-    </p>
-  </div>
-
-  <div class="service">
-    <div class="icon">
-      <i data-lucide="messages-square"></i>
-    </div>
-
-    <h3>Consultoria personalizada</h3>
-
-    <span></span>
-
-    <p>
-      Orientação para escolher a viagem que
-      combina com você, sua família ou grupo.
-    </p>
-  </div>
-
-</div>
   </section>
 
   <section class="steps">
     <div class="section-head">
-      <p class="eyebrow">Como funciona</p>
-      <h2>Seu roteiro em poucos passos.</h2>
-      <p>Um processo simples, elegante e pensado para deixar tudo mais leve.</p>
+      <p class="eyebrow"><?= e(setting('steps_eyebrow', 'Como funciona')) ?></p>
+      <h2><?= e(setting('steps_title', 'Seu roteiro em poucos passos.')) ?></h2>
+      <p><?= e(setting('steps_text', 'Um processo simples, elegante e pensado para deixar tudo mais leve.')) ?></p>
     </div>
 
     <div class="steps-grid">
-      <div class="step"><span>01</span><h3>Você conta seu desejo</h3><p>Destino, datas, quantidade de pessoas, estilo de viagem e orçamento aproximado.</p></div>
-      <div class="step"><span>02</span><h3>Nós montamos as opções</h3><p>Selecionamos alternativas com boa logística, hospedagens adequadas e valores claros.</p></div>
-      <div class="step"><span>03</span><h3>Você viaja com suporte</h3><p>Após a contratação, seguimos acompanhando tudo para que sua experiência seja tranquila.</p></div>
+      <div class="step"><span>01</span><h3><?= e(setting('step_1_title')) ?></h3><p><?= e(setting('step_1_text')) ?></p></div>
+      <div class="step"><span>02</span><h3><?= e(setting('step_2_title')) ?></h3><p><?= e(setting('step_2_text')) ?></p></div>
+      <div class="step"><span>03</span><h3><?= e(setting('step_3_title')) ?></h3><p><?= e(setting('step_3_text')) ?></p></div>
     </div>
   </section>
   
@@ -1308,14 +1198,9 @@ hr{
 <section class="instagram" id="instagram">
 
   <div class="section-head">
-    <p class="eyebrow">Instagram</p>
-
-    <h2>Veja a Voyatur em movimento.</h2>
-
-    <p>
-      Destinos, experiências, dicas e inspirações
-      direto do nosso Instagram.
-    </p>
+    <p class="eyebrow"><?= e(setting('social_eyebrow', 'Instagram')) ?></p>
+    <h2><?= e(setting('social_title', 'Veja a Voyatur em movimento.')) ?></h2>
+    <p><?= e(setting('social_text', 'Destinos, experiências, dicas e inspirações direto do nosso Instagram.')) ?></p>
   </div>
 
   <div class="instagram-container">
@@ -1323,7 +1208,7 @@ hr{
     <script src="https://cdn.lightwidget.com/widgets/lightwidget.js"></script>
 
     <iframe
-      src="//lightwidget.com/widgets/343f7e0203f9518e84004fc584b8a8ed.html"
+      src="<?= e(setting('lightwidget_url', '//lightwidget.com/widgets/343f7e0203f9518e84004fc584b8a8ed.html')) ?>"
       scrolling="no"
       allowtransparency="true"
       class="lightwidget-widget">
@@ -1334,8 +1219,8 @@ hr{
 </section>
 <br> <br> <br> 
 <div class="cta" id="contato">
-    <h2>Pronto para tirar sua próxima viagem do papel?</h2>
-    <p>Fale com a Voyatur Turismo e receba um atendimento personalizado para encontrar a melhor experiência para você.</p>
+    <h2><?= e(setting('cta_title', 'Pronto para tirar sua próxima viagem do papel?')) ?></h2>
+    <p><?= e(setting('cta_text', 'Fale com a Voyatur Turismo e receba um atendimento personalizado para encontrar a melhor experiência para você.')) ?></p>
     <div class="hero-buttons">
       <a class="btn btn-primary" href="<?= e($whatsappUrl) ?>" target="_blank" rel="noopener">Chamar no WhatsApp</a>
       <a class="btn btn-secondary" href="mailto:<?= e($contactEmail) ?>">Enviar e-mail</a>
@@ -1348,11 +1233,11 @@ hr{
   <p class="eyebrow"><?= e($siteName) ?></p>
 
   <h2>
-    Vamos planejar sua próxima viagem?
+    <?= e(setting('footer_title', 'Vamos planejar sua próxima viagem?')) ?>
   </h2>
     <span></span>
     <br>
-    <a class="btn2" href="<?= e($whatsappUrl) ?>" target="_blank" rel="noopener">Fale com a gente</a>
+    <a class="btn2" href="<?= e($whatsappUrl) ?>" target="_blank" rel="noopener"><?= e(setting('footer_button_text', 'Fale com a gente')) ?></a>
 </div>
   <div class="footer-top">
 
@@ -1363,8 +1248,7 @@ hr{
       <img src="logo.png" alt="<?= e($siteName) ?>">
 
       <p>
-        Viagens nacionais e internacionais com atendimento próximo,
-        experiências personalizadas e suporte em cada etapa.
+        <?= e(setting('footer_text', 'Viagens nacionais e internacionais com atendimento próximo, experiências personalizadas e suporte em cada etapa.')) ?>
       </p>
 
       <div class="footer-social">
@@ -1403,7 +1287,7 @@ hr{
 
       <div class="footer-item">
         <i class="fa-brands fa-instagram"></i>
-        <span>@voyaturturismooficial</span>
+        <span><?= e(setting('instagram_handle', '@voyaturturismooficial')) ?></span>
       </div>
 
     </div>
@@ -1425,7 +1309,7 @@ hr{
      <div class="footer-map">
 
   <iframe
-    src="https://www.google.com/maps?q=Agrega%20Coworking%20Uberaba&output=embed"
+    src="<?= e(setting('maps_embed_url', 'https://www.google.com/maps?q=Agrega%20Coworking%20Uberaba&output=embed')) ?>"
     loading="lazy"
     allowfullscreen>
   </iframe>
@@ -1441,13 +1325,10 @@ hr{
       <h4>Menu</h4>
 
       <div class="footer-links">
-
-        <a href="#sobre">Sobre</a>
-        <a href="#destinos">Destinos</a>
-        <a href="#servicos">Serviços</a>
-        <a href="#instagram">Instagram</a>
-        <a href="#contato">Contato</a>
-
+        <?php foreach ($menuItems as $menuItem): ?>
+          <?php $menuUrl = (string) $menuItem['url']; if ($menuUrl === '{viaje_com_elas}') { $menuUrl = $viajeComElasUrl; } ?>
+          <a href="<?= e($menuUrl) ?>" target="<?= e((string) $menuItem['target']) ?>"><?= e((string) $menuItem['label']) ?></a>
+        <?php endforeach; ?>
       </div>
 
     </div>
@@ -1457,7 +1338,7 @@ hr{
   <div class="footer-bottom">
 
     <p>
-      © <?= date('Y') ?> <?= e($siteName) ?>. Todos os direitos reservados.
+      © <?= date('Y') ?> <?= e($siteName) ?>. <?= e(setting('copyright_text', 'Todos os direitos reservados.')) ?>
     </p>
 
   </div>
