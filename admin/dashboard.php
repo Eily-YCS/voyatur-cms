@@ -18,7 +18,7 @@ require_login();
     <div class="sidebar-brand">VOYATUR <small>CMS</small></div>
     <nav>
         <a class="active" href="dashboard.php">Dashboard</a>
-        <span class="disabled">Editar site — próxima etapa</span>
+        <a href="settings.php">Editar site</a>
         <span class="disabled">Blog — próxima etapa</span>
         <span class="disabled">Destinos — próxima etapa</span>
         <span class="disabled">Serviços — próxima etapa</span>
@@ -35,8 +35,8 @@ require_login();
     </header>
 
     <section class="welcome-card">
-        <h2>A Sprint 1 está funcionando 🎉</h2>
-        <p>O banco, o login seguro, as sessões e o dashboard já estão ativos.</p>
+        <h2>O painel está pronto para crescer 🎉</h2>
+        <p>A autenticação está ativa e o módulo Editar site já pode salvar informações no banco.</p>
     </section>
 
     <section class="stat-grid">
